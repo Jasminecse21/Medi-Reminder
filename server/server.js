@@ -18,9 +18,17 @@ app.use('/api/medicines', medicineRoutes);
 // New authentication API
 app.use('/api/auth', authRoutes);
 
-mongoose.connect(process.env.MONGO_URI)
-  .then(() => console.log('MongoDB Connected Successfully!'))
-  .catch(err => console.log(err));
+console.log("Mongo URI exists:", !!process.env.MONGO_URI);
+console.log("Connecting to MongoDB...");
+mongoose.connect(process.env.MONGO_URI, {
+  serverSelectionTimeoutMS: 10000
+})
+  .then(() => {
+    console.log("MongoDB Connected Successfully!");
+  })
+  .catch((err) => {
+    console.log("MongoDB Connection Error:", err.message);
+  });
 
 app.get('/', (req, res) => {
   res.send('Medicine Reminder API is running!');
