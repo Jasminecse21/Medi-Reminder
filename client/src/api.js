@@ -2,7 +2,7 @@
 import axios from 'axios';
 
 const API = axios.create({
-  baseURL: 'http://localhost:5000/api/medicines'
+  baseURL: 'https://medireminder-backend-6d5m.onrender.com/api/medicines'
 });
 
 API.interceptors.request.use((config) => {
