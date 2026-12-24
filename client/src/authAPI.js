@@ -2,7 +2,7 @@
 import axios from 'axios';
 
 const authAPI = axios.create({
-  baseURL: 'http://localhost:5000/api/auth'
+  baseURL: 'https://medireminder-backend-6d5m.onrender.com/api/auth'
 });
 
 export default authAPI;
